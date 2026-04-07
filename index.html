@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokemon: Echoes of Choice</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="sky-backdrop" aria-hidden="true">
+      <div class="sunflare"></div>
+      <div class="sky-ring ring-one"></div>
+      <div class="sky-ring ring-two"></div>
+      <div class="star-band band-one"></div>
+      <div class="star-band band-two"></div>
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+    </div>
+
+    <main class="app-shell">
+      <header class="panel hero-bar">
+        <div class="hero-copy-block">
+          <p class="eyebrow">Pokemon Inspired Choose Your Path</p>
+          <h1>Pokemon: Echoes of Choice</h1>
+          <p class="hero-copy">
+            Name the main character, start in Professor Alder's lab, choose a starter, and carry
+            four separate save slots through an XY-inspired anime adventure with Ash, Serena,
+            Clemont, Bonnie, and Dawn.
+          </p>
+        </div>
+
+        <div class="hero-status">
+          <span id="seasonBadge" class="badge badge-gold">Season 1</span>
+          <span id="chapterBadge" class="badge badge-blue">Chapter 1</span>
+          <span id="routeBadge" class="badge badge-coral">0 choices logged</span>
+
+          <div class="hero-actions">
+            <button id="homeBtn" class="ghost-btn" type="button">Home</button>
+            <button id="restartBtn" class="ghost-btn" type="button">Restart Story</button>
+          </div>
+        </div>
+      </header>
+
+      <section id="startScreen" class="panel start-screen">
+        <div class="start-copy">
+          <p class="eyebrow">Season Setup</p>
+          <h2>Start Season 1: Unstable Energy</h2>
+          <p>
+            The story now opens in Professor Alder's lab. Choose Dad's name, pick one of three
+            starters, then step straight into a Kalos-style route mystery with chapter recaps,
+            branching choices, and four save slots you can resume later.
+          </p>
+        </div>
+
+        <form id="setupForm" class="setup-form">
+          <label for="playerName">Main Character Name</label>
+          <input
+            id="playerName"
+            name="playerName"
+            type="text"
+            maxlength="18"
+            placeholder="Nova"
+            autocomplete="off"
+          />
+
+          <p class="field-note">
+            Dad leads the journey. Ash is the fast-moving side character, Serena carries the anime
+            romance energy around Ash, and Clemont, Bonnie, and Dawn join as the mystery expands.
+          </p>
+
+          <div class="slot-picker">
+            <div class="slot-picker-head">
+              <h3>Save Slots</h3>
+              <p>Pick 1 of 4 slots before starting or resuming.</p>
+            </div>
+            <div id="slotGrid" class="slot-grid"></div>
+          </div>
+
+          <div class="start-actions">
+            <button id="startBtn" class="primary-btn" type="submit">Start In Selected Slot</button>
+            <button id="resumeBtn" class="secondary-btn hidden" type="button">
+              Resume Selected Slot
+            </button>
+          </div>
+        </form>
+
+        <div id="resumePanel" class="resume-panel hidden">
+          <h3>Saved Journey</h3>
+          <p id="resumeSummary"></p>
+        </div>
+
+        <div class="intro-grid">
+          <article class="mini-card">
+            <h3>Lab Opening</h3>
+            <p>The first playable scene is the lab, where Professor Alder presents Bulbasaur, Charmander, and Squirtle.</p>
+          </article>
+          <article class="mini-card">
+            <h3>Four Slots</h3>
+            <p>Each slot keeps its own chapter, route recap, starter, and resume point so you can run parallel playthroughs.</p>
+          </article>
+          <article class="mini-card">
+            <h3>XY Tone</h3>
+            <p>The route, visuals, and character beats now lean more toward the XY games and anime adventure feel.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="game-layout hidden" aria-live="polite">
+        <article class="panel story-panel">
+          <header class="story-header">
+            <p id="sceneMeta" class="scene-meta">Season 1 · Chapter 1</p>
+            <h2 id="sceneTitle">Festival Spark</h2>
+            <p id="sceneLead" class="scene-lead"></p>
+          </header>
+
+          <section class="content-card">
+            <div class="section-head">
+              <h3>Adventure Review</h3>
+              <span id="reviewTag" class="inline-tag">Fresh Start</span>
+            </div>
+            <p id="reviewLead" class="section-copy"></p>
+            <ul id="reviewList" class="review-list"></ul>
+          </section>
+
+          <section class="content-card">
+            <div class="section-head">
+              <h3>Dialogue</h3>
+              <span class="inline-tag">Scene Update</span>
+            </div>
+            <div id="dialogueList" class="dialogue-list"></div>
+          </section>
+
+          <section class="content-card">
+            <div class="section-head">
+              <h3>Key Point</h3>
+              <span class="inline-tag">Decision Lens</span>
+            </div>
+            <p id="keyPoint" class="key-point"></p>
+          </section>
+
+          <section class="content-card">
+            <div class="section-head">
+              <h3>Your Options</h3>
+              <span id="optionsTag" class="inline-tag">Choose 1</span>
+            </div>
+            <div id="optionsList" class="options-list"></div>
+          </section>
+        </article>
+
+        <aside class="sidebar">
+          <section class="panel side-card">
+            <h3>Journey Tracker</h3>
+            <p id="routeSummary" class="side-copy"></p>
+            <ul id="choiceTrail" class="choice-trail"></ul>
+          </section>
+
+          <section class="panel side-card">
+            <h3>Traveling With</h3>
+            <p id="partySummary" class="side-copy"></p>
+            <ul id="partyList" class="party-list"></ul>
+          </section>
+
+          <section class="panel side-card">
+            <h3>Ending Paths</h3>
+            <p id="threadSummary" class="side-copy"></p>
+            <div id="endingCards" class="ending-cards"></div>
+          </section>
+
+          <section class="panel side-card">
+            <h3>Save Slot</h3>
+            <p id="saveSummary" class="side-copy"></p>
+            <div class="side-actions">
+              <button id="sidebarHomeBtn" class="secondary-btn" type="button">Back To Home</button>
+              <button id="sidebarRestartBtn" class="ghost-btn" type="button">Start Over</button>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <div id="cutsceneOverlay" class="cutscene-overlay" aria-hidden="true">
+      <div class="cutscene-panel">
+        <p id="cutsceneMeta" class="cutscene-meta">Season 1 · Chapter 1</p>
+        <h2 id="cutsceneTitle" class="cutscene-title">Professor Alder's Lab</h2>
+        <p id="cutsceneLead" class="cutscene-lead">A quiet start before the route opens.</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
